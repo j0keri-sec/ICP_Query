@@ -1,4 +1,4 @@
-module github.com/HG-ha/ICP_Query
+module github.com/j0keri-sec/ICP_Query
 
 go 1.26.0
 

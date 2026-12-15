@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/internal/state"
-	"github.com/HG-ha/ICP_Query/pkg/auth"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/internal/state"
+	"github.com/j0keri-sec/ICP_Query/pkg/auth"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 	"github.com/go-chi/chi/v5"
 )
 

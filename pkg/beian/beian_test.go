@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/captcha"
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/httpclient"
+	"github.com/j0keri-sec/ICP_Query/pkg/captcha"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/httpclient"
 )
 
 func installBeianTestPost(t *testing.T, fn func(context.Context, httpclient.Request) (string, error)) {

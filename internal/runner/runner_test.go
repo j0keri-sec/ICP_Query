@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/ipv6pool"
-	"github.com/HG-ha/ICP_Query/pkg/logcollector"
-	"github.com/HG-ha/ICP_Query/pkg/proxypool"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/ipv6pool"
+	"github.com/j0keri-sec/ICP_Query/pkg/logcollector"
+	"github.com/j0keri-sec/ICP_Query/pkg/proxypool"
 )
 
 func TestParseArgs(t *testing.T) {

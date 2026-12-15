@@ -12,7 +12,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/HG-ha/ICP_Query/internal/state"
+	"github.com/j0keri-sec/ICP_Query/internal/state"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )

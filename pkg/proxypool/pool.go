@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
 )
 
 // Pool is the maintained set of extracted proxies.

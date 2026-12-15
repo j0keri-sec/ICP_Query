@@ -5,13 +5,13 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/HG-ha/ICP_Query/pkg/beian"
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/database"
-	"github.com/HG-ha/ICP_Query/pkg/ipv6pool"
-	"github.com/HG-ha/ICP_Query/pkg/logcollector"
-	"github.com/HG-ha/ICP_Query/pkg/proxypool"
-	"github.com/HG-ha/ICP_Query/pkg/task"
+	"github.com/j0keri-sec/ICP_Query/pkg/beian"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/database"
+	"github.com/j0keri-sec/ICP_Query/pkg/ipv6pool"
+	"github.com/j0keri-sec/ICP_Query/pkg/logcollector"
+	"github.com/j0keri-sec/ICP_Query/pkg/proxypool"
+	"github.com/j0keri-sec/ICP_Query/pkg/task"
 )
 
 // State is the running process graph.

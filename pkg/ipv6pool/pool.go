@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 )
 
 // System commands and sleeps are variables so tests can replace them without

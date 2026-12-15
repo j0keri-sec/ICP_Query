@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 	"github.com/go-chi/chi/v5"
 )
 

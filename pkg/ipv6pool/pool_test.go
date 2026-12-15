@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
 )
 
 func TestNextUnblockedSkipsBlocked(t *testing.T) {

@@ -4,11 +4,11 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.11-blue?style=flat-square" alt="Python Version"/>
-  <a href="https://github.com/HG-ha/ICP_Query">
-    <img src="https://img.shields.io/github/v/tag/HG-ha/ICP_Query?label=version&style=flat-square&sort=semver" alt="Latest Version"/>
+  <a href="https://github.com/j0keri-sec/ICP_Query">
+    <img src="https://img.shields.io/github/v/tag/j0keri-sec/ICP_Query?label=version&style=flat-square&sort=semver" alt="Latest Version"/>
   </a>
-  <a href="https://github.com/HG-ha/ICP_Query/releases">
-    <img src="https://img.shields.io/github/downloads/HG-ha/ICP_Query/total?style=flat-square" alt="GitHub Downloads"/>
+  <a href="https://github.com/j0keri-sec/ICP_Query/releases">
+    <img src="https://img.shields.io/github/downloads/j0keri-sec/ICP_Query/total?style=flat-square" alt="GitHub Downloads"/>
   </a>
   <a href="https://hub.docker.com/repository/docker/yiminger/ymicp">
     <img src="https://img.shields.io/docker/pulls/yiminger/ymicp?logo=docker&style=flat-square" alt="Docker Pulls">
@@ -47,12 +47,12 @@ docker run -d -p 16181:16181 --name ymicp yiminger/ymicp
 
 ### 2. 本地部署（可执行文件，Rust）
 
-- [📥 Release下载可执行文件](https://github.com/HG-ha/ICP_Query/releases)（仅提供 Rust 版 `icpApi-rs` 的 Linux/Windows 二进制）
+- [📥 Release下载可执行文件](https://github.com/j0keri-sec/ICP_Query/releases)（仅提供 Rust 版 `icpApi-rs` 的 Linux/Windows 二进制）
 
 ### 3. 源码部署（Python）
 
 ```shell
-git clone https://github.com/HG-ha/ICP_Query.git
+git clone https://github.com/j0keri-sec/ICP_Query.git
 cd ICP_Query
 uv init
 uv venv --python 3.11
@@ -239,4 +239,4 @@ asyncio.run(main("微信"))
 - [💬 交流群 1029212047](https://qm.qq.com/q/gHf7f0R3zy)
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=HG-ha/ICP_Query&type=Date)](https://star-history.com/#HG-ha/ICP_Query&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=j0keri-sec/ICP_Query&type=Date)](https://star-history.com/#j0keri-sec/ICP_Query&Date)

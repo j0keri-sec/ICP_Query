@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/HG-ha/ICP_Query/pkg/database"
+	"github.com/j0keri-sec/ICP_Query/pkg/database"
 )
 
 func openTestDB(t *testing.T) *database.DB {

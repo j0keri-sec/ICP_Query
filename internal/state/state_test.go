@@ -3,7 +3,7 @@ package state_test
 import (
 	"testing"
 
-	"github.com/HG-ha/ICP_Query/internal/state"
+	"github.com/j0keri-sec/ICP_Query/internal/state"
 )
 
 func TestProgressPct(t *testing.T) {

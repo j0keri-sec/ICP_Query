@@ -24,12 +24,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/captcha"
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/httpclient"
-	"github.com/HG-ha/ICP_Query/pkg/ipv6pool"
-	"github.com/HG-ha/ICP_Query/pkg/types"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/pkg/captcha"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/httpclient"
+	"github.com/j0keri-sec/ICP_Query/pkg/ipv6pool"
+	"github.com/j0keri-sec/ICP_Query/pkg/types"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 )
 
 const FALLBACK_SIGN = "eyJ0eXBlIjozLCJleHREYXRhIjp7InZhZnljb2RlX2ltYWdlX2tleSI6IjUyZWI1ZTcyODViNzRmNWJhM2YwYzBkNTg0YTg3NmVmIn0sImUiOjE3NTY5NzAyNDg4MjN9.Ngpkwn4T7sQoQF9pCk_sQQpH61wQUEKnK2sQ8hDIq-Q"

@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/HG-ha/ICP_Query/internal/runner"
+	"github.com/j0keri-sec/ICP_Query/internal/runner"
 )
 
 func main() {

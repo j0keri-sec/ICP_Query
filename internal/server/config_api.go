@@ -12,10 +12,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/HG-ha/ICP_Query/pkg/auth"
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/task"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/pkg/auth"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/task"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 )
 
 func configToMap(cfg config.AppConfig) map[string]any {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/internal/state"
-	"github.com/HG-ha/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/internal/state"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

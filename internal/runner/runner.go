@@ -15,17 +15,17 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/internal/mcp"
-	"github.com/HG-ha/ICP_Query/internal/server"
-	"github.com/HG-ha/ICP_Query/internal/state"
-	"github.com/HG-ha/ICP_Query/pkg/beian"
-	"github.com/HG-ha/ICP_Query/pkg/config"
-	"github.com/HG-ha/ICP_Query/pkg/database"
-	"github.com/HG-ha/ICP_Query/pkg/ipv6pool"
-	"github.com/HG-ha/ICP_Query/pkg/logcollector"
-	"github.com/HG-ha/ICP_Query/pkg/proxypool"
-	"github.com/HG-ha/ICP_Query/pkg/task"
-	"github.com/HG-ha/ICP_Query/pkg/utils"
+	"github.com/j0keri-sec/ICP_Query/internal/mcp"
+	"github.com/j0keri-sec/ICP_Query/internal/server"
+	"github.com/j0keri-sec/ICP_Query/internal/state"
+	"github.com/j0keri-sec/ICP_Query/pkg/beian"
+	"github.com/j0keri-sec/ICP_Query/pkg/config"
+	"github.com/j0keri-sec/ICP_Query/pkg/database"
+	"github.com/j0keri-sec/ICP_Query/pkg/ipv6pool"
+	"github.com/j0keri-sec/ICP_Query/pkg/logcollector"
+	"github.com/j0keri-sec/ICP_Query/pkg/proxypool"
+	"github.com/j0keri-sec/ICP_Query/pkg/task"
+	"github.com/j0keri-sec/ICP_Query/pkg/utils"
 )
 
 const usage = `ICP_Query Go v` + Version + `

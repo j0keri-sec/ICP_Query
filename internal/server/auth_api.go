@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HG-ha/ICP_Query/pkg/auth"
+	"github.com/j0keri-sec/ICP_Query/pkg/auth"
 )
 
 func (s *server) authStatus(w http.ResponseWriter, r *http.Request) {
