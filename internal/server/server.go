@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/j0keri-sec/ICP_Query/internal/state"
 	"github.com/j0keri-sec/ICP_Query/pkg/auth"
 	"github.com/j0keri-sec/ICP_Query/pkg/utils"
-	"github.com/go-chi/chi/v5"
 )
 
 // server carries the process graph shared by every route module.
@@ -60,40 +60,48 @@ func Handler(st *state.State) http.Handler {
 	r := chi.NewRouter()
 	r.Use(s.authenticate)
 
-	r.Get("/query/{path}", s.queryGet)
+	// get registers the same handler for GET and HEAD. chi only matches the
+	// methods registered on a route, and net/http drops the body for HEAD, so
+	// this gives HEAD parity with GET for probes and curl -I.
+	get := func(pattern string, h http.HandlerFunc) {
+		r.Get(pattern, h)
+		r.MethodFunc(http.MethodHead, pattern, h)
+	}
+
+	get("/query/{path}", s.queryGet)
 	r.Post("/query/{path}", s.queryPost)
 
 	r.Post("/create/task", s.createTask)
-	r.Get("/query/task", s.queryTask)
+	get("/query/task", s.queryTask)
 	r.Post("/delete/task", s.deleteTask)
-	r.Get("/batch/tasks", s.listBatchTasks)
-	r.Get("/batch/task/{task_name}", s.batchTaskDetail)
-	r.Get("/batch/task/delete/{task_name}", s.deleteBatchTask)
+	get("/batch/tasks", s.listBatchTasks)
+	get("/batch/task/{task_name}", s.batchTaskDetail)
+	get("/batch/task/delete/{task_name}", s.deleteBatchTask)
 	r.Post("/batch/task/delete/{task_name}", s.deleteBatchTask)
 	r.Delete("/batch/task/delete/{task_name}", s.deleteBatchTask)
 
-	r.Get("/history", s.getHistory)
-	r.Get("/history/{history_id}", s.getHistoryDetail)
-	r.Get("/history/delete/{history_id}", s.deleteHistory)
+	get("/history", s.getHistory)
+	get("/history/{history_id}", s.getHistoryDetail)
+	get("/history/delete/{history_id}", s.deleteHistory)
 	r.Post("/history/delete/{history_id}", s.deleteHistory)
 	r.Delete("/history/delete/{history_id}", s.deleteHistory)
 	r.Post("/history/clear", s.clearHistory)
 
-	r.Get("/config", s.getConfig)
+	get("/config", s.getConfig)
 	r.Post("/config/save", s.saveConfig)
-	r.Get("/config/network-interfaces", s.networkInterfaces)
+	get("/config/network-interfaces", s.networkInterfaces)
 	r.Post("/config/restart", s.restartService)
 
-	r.Get("/logs/realtime", s.getRealtimeLogs)
-	r.Get("/logs/clear", s.clearLogs)
+	get("/logs/realtime", s.getRealtimeLogs)
+	get("/logs/clear", s.clearLogs)
 	r.Post("/logs/clear", s.clearLogs)
 
-	r.Get("/api/auth/status", s.authStatus)
+	get("/api/auth/status", s.authStatus)
 	r.Post("/api/auth/login", s.authLogin)
 	r.Post("/api/auth/logout", s.authLogout)
-	r.Get("/api/auth/me", s.authMe)
+	get("/api/auth/me", s.authMe)
 
-	r.Get("/", s.index)
+	get("/", s.index)
 	staticDir := filepath.Join(s.projectRoot(), "static")
 	fileServer := http.StripPrefix("/static/", http.FileServer(http.Dir(staticDir)))
 	r.Handle("/static/*", fileServer)
@@ -163,7 +171,7 @@ func (s *server) cors(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		header := w.Header()
 		header.Set("Access-Control-Allow-Origin", "*")
-		header.Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS, DELETE")
+		header.Set("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS, DELETE")
 		if requested := r.Header.Get("Access-Control-Request-Headers"); requested != "" {
 			header.Set("Access-Control-Allow-Headers", requested)
 		} else {

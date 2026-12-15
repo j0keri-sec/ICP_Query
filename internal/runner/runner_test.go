@@ -70,6 +70,22 @@ func TestHelp(t *testing.T) {
 	}
 }
 
+func TestBannerIdentifiesGoBuild(t *testing.T) {
+	out, err := captureStdout(t, func() error {
+		printBanner()
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("printBanner error = %v", err)
+	}
+	if !strings.Contains(out, "ICP_Query Go 版 v"+Version) {
+		t.Fatalf("banner = %q, want ICP_Query Go 版 v%s", out, Version)
+	}
+	if strings.Contains(out, "Rust 版") {
+		t.Fatalf("banner = %q, must not label the Go build as Rust", out)
+	}
+}
+
 func TestBuildStateIPv6Wins(t *testing.T) {
 	t.Chdir(t.TempDir())
 

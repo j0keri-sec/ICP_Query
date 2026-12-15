@@ -92,6 +92,15 @@ func valueString(v any) string {
 	}
 }
 
+// nowLocal formats the current local time like SQLite's CURRENT_TIMESTAMP but
+// in the process timezone. The table defaults stay as they are so old
+// databases open unchanged; every Go write sets the time columns explicitly,
+// which keeps search_time, create_time, update_time and finish_time on one
+// clock instead of mixing UTC defaults with local finish_time values.
+func nowLocal() string {
+	return time.Now().Format("2006-01-02 15:04:05")
+}
+
 func nullableString(v any) (string, bool) {
 	if v == nil {
 		return "", false
@@ -140,8 +149,8 @@ func (db *DB) AddHistory(searchType, keyword string, resultCount int64, resultDa
 		data = string(resultData)
 	}
 	res, err := db.sqlDB.Exec(
-		"INSERT INTO search_history (search_type, search_keyword, result_count, result_data) VALUES (?1, ?2, ?3, ?4)",
-		searchType, keyword, resultCount, data,
+		"INSERT INTO search_history (search_type, search_keyword, result_count, result_data, search_time) VALUES (?1, ?2, ?3, ?4, ?5)",
+		searchType, keyword, resultCount, data, nowLocal(),
 	)
 	if err != nil {
 		return 0, err
@@ -289,9 +298,10 @@ func (db *DB) AddBatchTask(name, taskType string, total int64) (int64, error) {
 	db.mu.Lock()
 	defer db.mu.Unlock()
 
+	now := nowLocal()
 	res, err := db.sqlDB.Exec(
-		"INSERT INTO batch_task_history (task_name, task_type, total_count, status) VALUES (?1, ?2, ?3, 'running')",
-		name, taskType, total,
+		"INSERT INTO batch_task_history (task_name, task_type, total_count, status, create_time, update_time) VALUES (?1, ?2, ?3, 'running', ?4, ?5)",
+		name, taskType, total, now, now,
 	)
 	if err != nil {
 		return 0, err
@@ -304,8 +314,9 @@ func (db *DB) UpdateBatchTask(name string, completed, success *int64, status, re
 	db.mu.Lock()
 	defer db.mu.Unlock()
 
-	sets := []string{"update_time = CURRENT_TIMESTAMP"}
+	sets := []string{"update_time = ?1"}
 	args := make([]any, 0, 6)
+	args = append(args, nowLocal())
 
 	if completed != nil {
 		sets = append(sets, fmt.Sprintf("completed_count = ?%d", len(args)+1))

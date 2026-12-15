@@ -245,6 +245,51 @@ func TestServerHeader(t *testing.T) {
 	}
 }
 
+func TestHeadRoutesMatchGet(t *testing.T) {
+	st, fq := newTestState(t, nil)
+	h := server.Handler(st)
+
+	cases := []struct {
+		name string
+		path string
+		want int
+	}{
+		{"root", "/", http.StatusOK},
+		{"query", "/query/web?search=example.com", http.StatusOK},
+		{"config", "/config", http.StatusOK},
+		{"static", "/static/css/bootstrap.min.css", http.StatusOK},
+		{"not found", "/nope", http.StatusNotFound},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			rec := doJSON(t, h, http.MethodHead, tc.path, nil, nil)
+			if rec.Code != tc.want {
+				t.Fatalf("HEAD %s status = %d, want %d", tc.path, rec.Code, tc.want)
+			}
+		})
+	}
+	if fq.Calls() != 1 {
+		t.Fatalf("querier calls = %d, want 1", fq.Calls())
+	}
+
+	options := doJSON(t, h, http.MethodOptions, "/", nil, nil)
+	if got := options.Header().Get("Access-Control-Allow-Methods"); !strings.Contains(got, "HEAD") {
+		t.Fatalf("Access-Control-Allow-Methods = %q, want HEAD", got)
+	}
+}
+
+func TestHeadRequiresAuth(t *testing.T) {
+	st, _ := newTestState(t, func(cfg *config.AppConfig) {
+		cfg.Auth.Enable = true
+		cfg.Auth.Users = []config.AuthUser{{Username: "admin", Password: "admin123"}}
+	})
+	h := server.Handler(st)
+	rec := doJSON(t, h, http.MethodHead, "/history", nil, nil)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("HEAD /history status = %d, want 401", rec.Code)
+	}
+}
+
 func TestLoginCookie(t *testing.T) {
 	st, _ := newTestState(t, func(cfg *config.AppConfig) {
 		cfg.Auth.Enable = true

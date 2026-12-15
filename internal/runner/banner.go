@@ -5,7 +5,8 @@ import "fmt"
 // Version matches the Rust crate version in src/rust/Cargo.toml.
 const Version = "0.7.6"
 
-// banner matches print_banner in src/rust/src/main.rs byte for byte.
+// banner follows print_banner in src/rust/src/main.rs, but labels the Go build
+// so operators do not mistake the process for the Rust binary.
 // MCP stdio mode does not print it.
 const banner = `
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -21,7 +22,7 @@ const banner = `
     └─ 🌐 https://antping.com
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  ICP_Query Rust 版 v` + Version + `
+  ICP_Query Go 版 v` + Version + `
 `
 
 func printBanner() {

@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"testing"
+	"time"
 
 	"github.com/j0keri-sec/ICP_Query/pkg/database"
 )
@@ -288,4 +289,56 @@ func TestBatchTask(t *testing.T) {
 	if totalCount != 0 {
 		t.Errorf("BatchTaskCount(\"\") = %d, want 0", totalCount)
 	}
+}
+
+func TestTimestampsUseLocalClock(t *testing.T) {
+	db := openTestDB(t)
+
+	if _, err := db.AddHistory("web", "clock.example.com", 1, json.RawMessage(`{}`)); err != nil {
+		t.Fatalf("AddHistory: %v", err)
+	}
+	if _, err := db.AddBatchTask("clock-task", "web", 1); err != nil {
+		t.Fatalf("AddBatchTask: %v", err)
+	}
+	finishTime := time.Now().Format("2006-01-02 15:04:05")
+	if ok := db.UpdateBatchTask("clock-task", nil, nil, "done", "", finishTime); !ok {
+		t.Fatal("UpdateBatchTask = false, want true")
+	}
+
+	checkLocal := func(field, raw string) {
+		t.Helper()
+		parsed, err := time.ParseInLocation("2006-01-02 15:04:05", raw, time.Local)
+		if err != nil {
+			t.Fatalf("%s %q: %v", field, raw, err)
+		}
+		if delta := parsed.Sub(time.Now()); delta < -30*time.Second || delta > 30*time.Second {
+			t.Errorf("%s = %q is %.0fs away from local now; want local time", field, raw, delta.Seconds())
+		}
+	}
+
+	rows, err := db.GetHistory(10, 0, "")
+	if err != nil {
+		t.Fatalf("GetHistory: %v", err)
+	}
+	if len(rows) != 1 {
+		t.Fatalf("GetHistory len = %d, want 1", len(rows))
+	}
+	history := decodeJSON(t, rows[0])
+	searchTime, _ := history["search_time"].(string)
+	checkLocal("search_time", searchTime)
+
+	detail, ok, err := db.GetBatchTask("clock-task")
+	if err != nil {
+		t.Fatalf("GetBatchTask: %v", err)
+	}
+	if !ok {
+		t.Fatal("GetBatchTask ok = false, want true")
+	}
+	task := decodeJSON(t, detail)
+	createTime, _ := task["create_time"].(string)
+	updateTime, _ := task["update_time"].(string)
+	gotFinish, _ := task["finish_time"].(string)
+	checkLocal("create_time", createTime)
+	checkLocal("update_time", updateTime)
+	checkLocal("finish_time", gotFinish)
 }
